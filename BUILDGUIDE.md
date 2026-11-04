@@ -23,8 +23,8 @@ Regardless of your operating system, building `RadioGlobe` requires:
 
 2. **Clone & Build**:
    ```bash
-   git clone https://github.com/yourusername/radioglobe.git
-   cd radioglobe
+   git clone https://github.com/GaneshMystic/RadioGlobe.git
+   cd RadioGlobe
    cargo build --release
    ```
 
@@ -39,8 +39,8 @@ Regardless of your operating system, building `RadioGlobe` requires:
 
 2. **Clone & Build**:
    ```bash
-   git clone https://github.com/yourusername/radioglobe.git
-   cd radioglobe
+   git clone https://github.com/GaneshMystic/RadioGlobe.git
+   cd RadioGlobe
    cargo build --release
    ```
 
@@ -66,8 +66,8 @@ Follow the Linux instructions inside your Ubuntu/WSL2 terminal.
 
 2. **Clone & Build**:
    ```powershell
-   git clone https://github.com/yourusername/radioglobe.git
-   cd radioglobe
+   git clone https://github.com/GaneshMystic/RadioGlobe.git
+   cd RadioGlobe
    cargo build --release
    ```
 
