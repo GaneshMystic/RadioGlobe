@@ -1,6 +1,7 @@
 mod app;
 mod player;
 mod stations;
+pub mod terminalmap;
 mod ui;
 
 use app::App;
@@ -89,6 +90,47 @@ fn jump_to(map: &mut MapState, app: &mut App, stations: &[Station], idx: usize, 
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|arg| arg == "--help" || arg == "-h") {
+        println!("RadioGlobe {}", env!("CARGO_PKG_VERSION"));
+        println!("Interactive world map explorer and live radio streaming player for your terminal.\n");
+        println!("USAGE:");
+        println!("    radioglobe [OPTIONS]\n");
+        println!("OPTIONS:");
+        println!("    -h, --help       Print help information");
+        println!("    -V, --version    Print version information\n");
+        println!("CONTROLS:");
+        println!("    Space            Play / pause stream");
+        println!("    Enter            Select station and play");
+        println!("    h,j,k,l / WASD   Pan across world map");
+        println!("    i / o (+ / -)    Zoom in / Zoom out");
+        println!("    n / p            Next / Previous station");
+        println!("    f                Toggle favorite bookmark");
+        println!("    Tab              Toggle compact status mode");
+        println!("    q                Quit");
+        return Ok(());
+    }
+
+    if args.iter().any(|arg| arg == "--version" || arg == "-V") {
+        println!("radioglobe {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
+
+    if !Player::is_mpv_installed() {
+        eprintln!("Warning: `mpv` was not found on your system PATH.");
+        eprintln!("RadioGlobe requires `mpv` for audio streaming playback.");
+        eprintln!("Installation instructions:");
+        eprintln!("  • Ubuntu/Debian:  sudo apt install mpv");
+        eprintln!("  • macOS:          brew install mpv");
+        eprintln!("  • Arch Linux:     sudo pacman -S mpv");
+        eprintln!("  • Fedora:         sudo dnf install mpv");
+        eprintln!("  • Windows:        choco install mpv (or scoop install mpv)\n");
+        eprintln!("You can still explore the map, but audio playback will not work until mpv is installed.");
+        eprintln!("Press Enter to continue anyway, or Ctrl+C to cancel...");
+        let mut buf = String::new();
+        let _ = std::io::stdin().read_line(&mut buf);
+    }
+
     let default_hook = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
         let _ = terminal::disable_raw_mode();

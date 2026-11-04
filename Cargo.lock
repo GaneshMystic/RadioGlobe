@@ -964,12 +964,20 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 name = "radioglobe"
 version = "0.1.0"
 dependencies = [
+ "ansi_colours",
  "anyhow",
+ "bytes",
  "crossterm",
+ "dirs",
+ "earcutr",
+ "flate2",
+ "lru",
+ "prost",
  "ratatui",
+ "reqwest",
+ "rstar",
  "serde",
  "serde_json",
- "terminalmap",
  "tokio",
 ]
 
@@ -1389,27 +1397,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.9",
-]
-
-[[package]]
-name = "terminalmap"
-version = "0.1.0"
-dependencies = [
- "ansi_colours",
- "anyhow",
- "bytes",
- "crossterm",
- "dirs",
- "earcutr",
- "flate2",
- "lru",
- "prost",
- "ratatui",
- "reqwest",
- "rstar",
- "serde",
- "serde_json",
- "tokio",
 ]
 
 [[package]]

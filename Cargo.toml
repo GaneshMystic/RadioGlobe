@@ -2,12 +2,28 @@
 name = "radioglobe"
 version = "0.1.0"
 edition = "2021"
+description = "Interactive world map explorer and live radio streaming player for your terminal"
+authors = ["Ganesh <https://github.com/GaneshMystic>"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/GaneshMystic/RadioGlobe"
+homepage = "https://github.com/GaneshMystic/RadioGlobe"
+keywords = ["tui", "radio", "map", "ratatui", "music"]
+categories = ["command-line-utilities", "multimedia::audio"]
 
 [dependencies]
-terminalmap = { path = "TerminalMap" }
 ratatui     = "0.29"
 crossterm   = "0.28"
 tokio       = { version = "1", features = ["full"] }
 serde       = { version = "1", features = ["derive"] }
 serde_json  = "1"
 anyhow      = "1"
+reqwest     = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+prost       = "0.13"
+bytes       = "1"
+flate2      = "1"
+rstar       = "0.12"
+earcutr     = "0.4"
+ansi_colours = "1"
+lru         = "0.12"
+dirs        = "6"

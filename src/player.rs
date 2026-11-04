@@ -9,6 +9,18 @@ impl Player {
         Self { child: None }
     }
 
+    /// Check if mpv is available on PATH.
+    pub fn is_mpv_installed() -> bool {
+        Command::new("mpv")
+            .arg("--version")
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false)
+    }
+
     /// Spawn mpv for the given URL. Returns `true` on success, `false` if mpv
     /// is not installed or failed to start.
     pub fn play(&mut self, url: &str) -> bool {
