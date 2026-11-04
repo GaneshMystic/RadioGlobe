@@ -5,13 +5,14 @@
 **A fun, engaging, and keyboard-driven terminal radio player and interactive world map explorer.**
 
 [![Rust Badge](https://img.shields.io/badge/Rust-2021--Edition-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![Crates.io](https://img.shields.io/crates/v/radioglobe.svg?style=flat-square&logo=rust)](https://crates.io/crates/radioglobe)
 [![Ratatui Badge](https://img.shields.io/badge/Ratatui-0.29-blue?style=flat-square&logo=terminal)](https://ratatui.rs/)
 [![mpv Audio](https://img.shields.io/badge/Audio-mpv--backend-success?style=flat-square&logo=vlc)](https://mpv.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 ![GitGraph Preview](assets/screenshot.png)
 
-_Explore global radio stations with smooth geospatial panning, zooming, and interactive rendering directly in your terminal. Play random radio from differnt parts of the world._
+_Explore global radio stations with smooth geospatial panning, zooming, and interactive rendering directly in your terminal. Play random radio from different parts of the world._
 
 </div>
 
@@ -33,16 +34,31 @@ _Explore global radio stations with smooth geospatial panning, zooming, and inte
 
 Ensure you have the following installed on your system:
 
-1. **Rust Toolchain** (Edition 2021+) — [Install Rust](https://www.rust-lang.org/)
-2. **`mpv` Audio Player** — Required for stream decoding and playback:
+1. **`mpv` Audio Player** — Required for stream decoding and playback:
    - _Debian / Ubuntu_: `sudo apt install mpv`
    - _macOS_: `brew install mpv`
    - _Arch Linux_: `sudo pacman -S mpv`
-3. **A Nerd Font** — Recommended for crisp UI icons and status badges in your terminal emulator.
+2. **A Nerd Font** — Recommended for crisp UI icons and status badges in your terminal emulator.
 
-_(For detailed compilation instructions across Linux, macOS, and Windows, see [BUILDGUIDE.md](BUILDGUIDE.md))_
+---
 
-### Build and Run
+### Install via Cargo
+
+The easiest way to install **RadioGlobe** is via [crates.io](https://crates.io/crates/radioglobe) using Cargo:
+
+```bash
+cargo install radioglobe
+```
+
+Run it directly from anywhere:
+
+```bash
+radioglobe
+```
+
+---
+
+### Build from Source
 
 ```bash
 # Clone the repository
