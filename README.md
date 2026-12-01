@@ -20,7 +20,7 @@ _Explore global radio stations with smooth geospatial panning, zooming, and inte
 ## ✨ Features
 
 - **Interactive World Map**: Explore global radio stations with spatial panning (`hjkl`, WASD, arrows) and multi-level zooming (`i`/`o`, `+`/`-`), powered by custom generic map rendering.
-- **Robust Audio Streaming**: Seamless background playback powered by `mpv`, featuring non-blocking process management, auto-reaping, and instant status updates.
+- **Robust Audio Streaming**: Seamless background playback powered by `mpv` (or native Windows Media Player / PowerShell fallback on Windows), featuring non-blocking process management, auto-reaping, and instant status updates.
 - **Favorites System**: Bookmark your favorite stations with `f` (marked with a red heart `♥`), persisted in session state for instant recall.
 - **Keyboard-Driven TUI**: Fully navigable via intuitive hotkeys with zero terminal flicker when idle, reacting instantly to keyboard and terminal resize events via `Crossterm` and `Ratatui`.
 - **Adaptive Layout**: Tab-toggleable compact status view and fullscreen map explorer suited for any terminal dimensions.
@@ -34,10 +34,11 @@ _Explore global radio stations with smooth geospatial panning, zooming, and inte
 Ensure you have the following installed on your system:
 
 1. **Rust Toolchain** (Edition 2021+) — [Install Rust](https://www.rust-lang.org/)
-2. **`mpv` Audio Player** — Required for stream decoding and playback:
+2. **`mpv` Audio Player** (or Windows Media Player / PowerShell on Windows) — Required for stream decoding and playback:
    - _Debian / Ubuntu_: `sudo apt install mpv`
    - _macOS_: `brew install mpv`
-   - _Arch Linux_: `sudo pacman -S mpv`
+   - _Arch Linux_: `sudo pacman -S pacman`
+   - _Windows_: Built-in support out of the box (uses Windows Media Player / PowerShell / ffplay / mpv automatically)!
 3. **A Nerd Font** — Recommended for crisp UI icons and status badges in your terminal emulator.
 
 _(For detailed compilation instructions across Linux, macOS, and Windows, see [BUILDGUIDE.md](BUILDGUIDE.md))_
