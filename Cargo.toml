@@ -1,6 +1,6 @@
 [package]
 name = "radioglobe"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Interactive world map explorer and live radio streaming player for your terminal"
 authors = ["Ganesh <https://github.com/GaneshMystic>"]
