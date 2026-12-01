@@ -116,19 +116,21 @@ async fn main() -> anyhow::Result<()> {
         return Ok(());
     }
 
-    if !Player::is_mpv_installed() {
-        eprintln!("Warning: `mpv` was not found on your system PATH.");
-        eprintln!("RadioGlobe requires `mpv` for audio streaming playback.");
-        eprintln!("Installation instructions:");
-        eprintln!("  • Ubuntu/Debian:  sudo apt install mpv");
-        eprintln!("  • macOS:          brew install mpv");
-        eprintln!("  • Arch Linux:     sudo pacman -S mpv");
-        eprintln!("  • Fedora:         sudo dnf install mpv");
-        eprintln!("  • Windows:        choco install mpv (or scoop install mpv)\n");
-        eprintln!("You can still explore the map, but audio playback will not work until mpv is installed.");
-        eprintln!("Press Enter to continue anyway, or Ctrl+C to cancel...");
-        let mut buf = String::new();
-        let _ = std::io::stdin().read_line(&mut buf);
+    if !Player::is_player_installed() {
+        #[cfg(not(target_os = "windows"))]
+        {
+            eprintln!("Warning: `mpv` was not found on your system PATH.");
+            eprintln!("RadioGlobe requires `mpv` for audio streaming playback.");
+            eprintln!("Installation instructions:");
+            eprintln!("  • Ubuntu/Debian:  sudo apt install mpv");
+            eprintln!("  • macOS:          brew install mpv");
+            eprintln!("  • Arch Linux:     sudo pacman -S mpv");
+            eprintln!("  • Fedora:         sudo dnf install mpv\n");
+            eprintln!("You can still explore the map, but audio playback will not work until mpv is installed.");
+            eprintln!("Press Enter to continue anyway, or Ctrl+C to cancel...");
+            let mut buf = String::new();
+            let _ = std::io::stdin().read_line(&mut buf);
+        }
     }
 
     let default_hook = std::panic::take_hook();
@@ -297,7 +299,14 @@ async fn main() -> anyhow::Result<()> {
                                         app.playing_idx = Some(i);
                                         app.update_status_playing(&s.id, &s.name, &s.city);
                                     } else {
-                                        app.station_info = "Error: mpv not installed. Run: sudo apt install mpv".into();
+                                        #[cfg(target_os = "windows")]
+                                        {
+                                            app.station_info = "Error: Failed to start Windows audio player".into();
+                                        }
+                                        #[cfg(not(target_os = "windows"))]
+                                        {
+                                            app.station_info = "Error: mpv not installed. Run: sudo apt install mpv".into();
+                                        }
                                     }
                                 }
                             }
