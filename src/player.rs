@@ -86,9 +86,10 @@ impl Player {
             }
 
             // Fallback to PowerShell WMP COM object or SoundPlayer / MediaPlayer script
+            let safe_url = url.replace('\'', "''");
             let ps_script = format!(
-                "$wmp = New-Object -ComObject WMP.Player; $wmp.URL = '{}'; $wmp.controls.play(); while($wmp.playState -ne 1) {{ Start-Sleep -Milliseconds 250 }}",
-                url
+                "$wmp = New-Object -ComObject WMPlayer.OCX; $wmp.URL = '{}'; $wmp.controls.play(); while($wmp.playState -ne 1) {{ Start-Sleep -Milliseconds 250 }}",
+                safe_url
             );
             match Command::new("powershell")
                 .args(["-WindowStyle", "Hidden", "-Command", &ps_script])
